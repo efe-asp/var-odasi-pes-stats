@@ -289,7 +289,7 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
                 </span>
               )}
             </div>
-            <span className="inline-block min-h-[2cqw] min-w-[4.5cqw] select-none bg-card px-[0.7cqw] py-[0.2cqw] text-center font-lineup text-[1.25cqw] font-bold tracking-wide whitespace-nowrap text-header shadow-xs">
+            <span className="inline-block min-h-[2cqw] min-w-[4.5cqw] select-none rounded-br-xl bg-card px-[0.7cqw] py-[0.2cqw] text-center font-lineup text-[1.1cqw] font-bold whitespace-nowrap text-header shadow-xs">
               {texts[p.id] ?? ''}
             </span>
           </div>
@@ -318,7 +318,7 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
                     <div className="relative flex-1 bg-pitch">
                       <Slot img={imgs[id]} onPick={onPick(id)} label={n} uploadedName={texts[id]} className="absolute inset-0" />
                     </div>
-                    <span className="block min-h-[1.5cqw] select-none bg-card px-[0.2cqw] text-center font-lineup text-[0.95cqw] font-bold tracking-wide whitespace-nowrap text-header">
+                    <span className="block min-h-[1.5cqw] select-none rounded-br-xl bg-card px-[0.2cqw] text-center font-lineup text-[0.8cqw] font-bold whitespace-nowrap text-header">
                       {texts[id] ?? ''}
                     </span>
                   </div>
