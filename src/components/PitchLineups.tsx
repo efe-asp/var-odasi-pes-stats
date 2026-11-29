@@ -211,11 +211,15 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
   const { imgs, onPick, texts, onTextChange } = useShowcaseStorage(storageKey, initialImgs, initialTexts)
 
   return (
-    <section className="w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl">
+    <section className="w-full overflow-hidden rounded-3xl border border-white/10 bg-stage shadow-2xl">
       <div
-        className="@container relative mx-auto w-full max-w-[1406px] overflow-hidden bg-stage font-sans"
-        style={{ aspectRatio: `${W}/${H}`, containerType: 'inline-size' }}
+        className="@container mx-auto w-full max-w-[1406px] bg-stage font-sans"
+        style={{ containerType: 'inline-size' }}
       >
+        <div
+          className="relative w-full overflow-hidden"
+          style={{ aspectRatio: `${W}/${H}` }}
+        >
         {/* Pitch */}
         <div
           className="absolute bg-pitch"
@@ -326,6 +330,40 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
               })}
             </div>
           ))}
+        </div>
+        </div>
+
+        {/* Teknik Direktör */}
+        <div className="px-[4.6%] pb-[2.2cqw] -mt-[1.4cqw]">
+          <div className="mx-auto flex w-fit items-center justify-center bg-header px-[1.4cqw] py-[0.35cqw] font-lineup text-[1.35cqw] font-bold tracking-wide text-header-foreground">
+            TEKNİK DİREKTÖR
+          </div>
+          <div className="flex items-center justify-between gap-[1.4cqw] bg-header px-[0.5cqw] py-[0.45cqw]">
+            <div className="flex flex-1 items-center gap-[1cqw]">
+              <Slot
+                img={imgs['coachHome']}
+                onPick={onPick('coachHome')}
+                label="Ev sahibi teknik direktör"
+                uploadedName={texts['coachHome']}
+                className="h-[5.4cqw] w-[5.4cqw] shrink-0 bg-pitch"
+              />
+              <span className="inline-block min-h-[2.2cqw] min-w-[10cqw] select-none rounded-br-xl bg-card px-[0.8cqw] py-[0.3cqw] font-lineup text-[1.2cqw] font-bold whitespace-nowrap text-header shadow-xs">
+                {texts['coachHome'] ?? ''}
+              </span>
+            </div>
+            <div className="flex flex-1 items-center justify-end gap-[1cqw]">
+              <span className="inline-block min-h-[2.2cqw] min-w-[10cqw] select-none rounded-br-xl bg-card px-[0.8cqw] py-[0.3cqw] text-right font-lineup text-[1.2cqw] font-bold whitespace-nowrap text-header shadow-xs">
+                {texts['coachAway'] ?? ''}
+              </span>
+              <Slot
+                img={imgs['coachAway']}
+                onPick={onPick('coachAway')}
+                label="Deplasman teknik direktör"
+                uploadedName={texts['coachAway']}
+                className="h-[5.4cqw] w-[5.4cqw] shrink-0 bg-pitch"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
