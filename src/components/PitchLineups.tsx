@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { getCoach } from '../data/squads'
+import { loadLineupImages, saveLineupImages } from '../lib/imageStore'
 import type { Match, Team } from '../types'
 
 interface Props {
@@ -83,12 +84,34 @@ function useShowcaseStorage(storageKey: string, initialImgs: Record<string, stri
   })
 
   useEffect(() => {
-    try {
-      localStorage.setItem(`${storageKey}_imgs`, JSON.stringify(imgs))
-    } catch {
-      // ignore quota error
+    let cancelled = false
+    loadLineupImages(storageKey).then((saved) => {
+      if (cancelled) return
+      let data = saved
+      if (!data) {
+        try {
+          const ls = localStorage.getItem(`${storageKey}_imgs`)
+          if (ls) {
+            data = JSON.parse(ls) as Record<string, string>
+            void saveLineupImages(storageKey, data)
+          }
+        } catch {
+          // ignore
+        }
+      }
+      if (data) {
+        const cleaned = { ...data }
+        if (cleaned.logoHome && !cleaned.logoHome.startsWith('data:')) delete cleaned.logoHome
+        if (cleaned.logoAway && !cleaned.logoAway.startsWith('data:')) delete cleaned.logoAway
+        if (cleaned.coachHome && !cleaned.coachHome.startsWith('data:')) delete cleaned.coachHome
+        if (cleaned.coachAway && !cleaned.coachAway.startsWith('data:')) delete cleaned.coachAway
+        setImgs((prev) => ({ ...prev, ...cleaned }))
+      }
+    })
+    return () => {
+      cancelled = true
     }
-  }, [imgs, storageKey])
+  }, [storageKey])
 
   useEffect(() => {
     try {
@@ -108,7 +131,12 @@ function useShowcaseStorage(storageKey: string, initialImgs: Record<string, stri
     const reader = new FileReader()
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        setImgs((p) => ({ ...p, [id]: reader.result as string }))
+        const dataUrl = reader.result
+        setImgs((p) => {
+          const next = { ...p, [id]: dataUrl }
+          void saveLineupImages(storageKey, next)
+          return next
+        })
       }
     }
     reader.readAsDataURL(f)
