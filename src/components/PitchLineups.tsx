@@ -304,7 +304,7 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
           className="absolute flex items-center justify-center bg-header font-lineup text-[1.55cqw] font-bold tracking-wide text-header-foreground"
           style={{ left: '44.3%', width: '11.6%', top: '77.2%', height: '4.3%' }}
         >
-          SUBSTITUTES
+          YEDEKLER
         </div>
         <div
           className="absolute flex justify-between gap-[1.4cqw] bg-header px-[0.2cqw] py-[0.3cqw]"
