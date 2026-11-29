@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Rajdhani', 'Oswald', ui-sans-serif, sans-serif;
+  --color-base: #ffffff;
+  --color-surface: #ffffff;
+  --color-emerald: #0284c7;
+  --color-cyan: #19e3ff;
+  --color-gold: #d97706;
+  --color-crimson: #dc2626;
+  --color-on-accent: #ffffff;
+}
+
+html {
+  --ink: #0f172a;
+  /* Tema değişkenleri — varsayılan: Mavi */
+  --nav-black: #030c2a;
+  --nav-from: #1535cc;
+  --nav-via: #1e44e8;
+  --nav-to: #1535cc;
+  --card-from: #0e22a0;
+  --card-via: #1535cc;
+  --card-to: #071066;
+  --card-solid: #091872;
+  --theme-accent: #2f5bff;
+  --theme-accent-text: #19e3ff;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .glass {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    border-radius: 1rem;
+  }
+  .field {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.875rem;
+    color: var(--ink);
+    outline: none;
+  }
+  .field:focus {
+    border-color: var(--color-emerald);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-emerald) 20%, transparent);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary {
+    background: var(--color-emerald);
+    color: var(--color-on-accent);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.1);
+  }
+  .btn-ghost {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+  }
+  .btn-ghost:hover {
+    background: #e2e8f0;
+  }
+  .btn-danger {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+  }
+  .btn-danger:hover {
+    background: #fee2e2;
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+}
+
+/* ── Tema: gradient kartlar (bg-gradient-to-r from-[#00127a] ...) ── */
+.theme-card-gradient {
+  background: linear-gradient(to right, var(--card-from), var(--card-via), var(--card-to)) !important;
+}
+/* ── Tema: tek renkli koyu panel (bg-[#0d1760]) ── */
+.theme-card-solid {
+  background: var(--card-solid) !important;
+}
+/* ── Tema: skor çizgisi vurgu ── */
+.theme-accent-bar {
+  background: var(--theme-accent) !important;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
