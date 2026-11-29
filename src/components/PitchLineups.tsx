@@ -281,15 +281,15 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
                 onPick={onPick(p.id)}
                 label={p.name}
                 uploadedName={texts[p.id]}
-                className="h-[5.4cqw] w-[5.4cqw] bg-transparent"
+                className="h-[6.3cqw] w-[6.3cqw] bg-transparent"
               />
               {p.c && (
-                <span className="absolute -right-[1.7cqw] top-[2cqw] flex h-[1.2cqw] w-[1.2cqw] items-center justify-center rounded-full bg-muted-foreground text-[0.8cqw] font-bold text-pitch">
+                <span className="absolute -right-[1.8cqw] top-[2.3cqw] flex h-[1.3cqw] w-[1.3cqw] items-center justify-center rounded-full bg-muted-foreground text-[0.85cqw] font-bold text-pitch">
                   C
                 </span>
               )}
             </div>
-            <span className="inline-block min-h-[1.6cqw] min-w-[3cqw] select-none bg-card px-[0.5cqw] py-[0.15cqw] text-center text-[1cqw] font-semibold whitespace-nowrap text-header shadow-xs">
+            <span className="inline-block min-h-[2cqw] min-w-[4.5cqw] select-none bg-card px-[0.7cqw] py-[0.2cqw] text-center font-lineup text-[1.25cqw] font-bold tracking-wide whitespace-nowrap text-header shadow-xs">
               {texts[p.id] ?? ''}
             </span>
           </div>
@@ -297,14 +297,14 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
 
         {/* Substitutes */}
         <div
-          className="absolute flex items-center justify-center bg-header text-[1.45cqw] font-bold text-header-foreground"
-          style={{ left: '44.3%', width: '11.6%', top: '78%', height: '4.3%' }}
+          className="absolute flex items-center justify-center bg-header font-lineup text-[1.55cqw] font-bold tracking-wide text-header-foreground"
+          style={{ left: '44.3%', width: '11.6%', top: '77.2%', height: '4.3%' }}
         >
           SUBSTITUTES
         </div>
         <div
           className="absolute flex justify-between gap-[1.4cqw] bg-header px-[0.2cqw] py-[0.3cqw]"
-          style={{ left: '4.6%', right: '4.3%', top: '82.3%', height: '9.2%' }}
+          style={{ left: '4.6%', right: '4.3%', top: '81.5%', height: '10.5%' }}
         >
           {[
             { k: 'h', list: homeSubs },
@@ -318,7 +318,7 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
                     <div className="relative flex-1 bg-pitch">
                       <Slot img={imgs[id]} onPick={onPick(id)} label={n} uploadedName={texts[id]} className="absolute inset-0" />
                     </div>
-                    <span className="block min-h-[1.2cqw] select-none bg-card text-center text-[0.75cqw] font-semibold whitespace-nowrap text-header">
+                    <span className="block min-h-[1.5cqw] select-none bg-card px-[0.2cqw] text-center font-lineup text-[0.95cqw] font-bold tracking-wide whitespace-nowrap text-header">
                       {texts[id] ?? ''}
                     </span>
                   </div>

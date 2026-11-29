@@ -3,6 +3,7 @@
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Rajdhani', 'Oswald', ui-sans-serif, sans-serif;
+  --font-lineup: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
   --color-base: #ffffff;
   --color-surface: #ffffff;
   --color-emerald: #0284c7;
@@ -10,6 +11,20 @@
   --color-gold: #d97706;
   --color-crimson: #dc2626;
   --color-on-accent: #ffffff;
+  --color-stage: var(--card-from, #0e22a0);
+  --color-pitch: oklch(0.93 0.005 280);
+  --color-pitch-line: oklch(0.98 0 0);
+  --color-header: oklch(0.22 0.09 320);
+  --color-header-foreground: oklch(0.99 0 0);
+  --color-formation: oklch(0.84 0.17 160);
+  --color-kit-home: oklch(0.5 0.2 25);
+  --color-kit-away: oklch(0.97 0 0);
+  --color-kit-gk-home: oklch(0.85 0.18 125);
+  --color-kit-gk-away: oklch(0.65 0.15 240);
+  --color-sub-home: oklch(0.78 0.1 20);
+  --color-card: oklch(1 0 0);
+  --color-foreground: oklch(0.129 0.042 264.695);
+  --color-muted-foreground: oklch(0.554 0.046 257.417);
 }
 
 html {
