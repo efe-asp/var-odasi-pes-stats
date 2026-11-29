@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { getCoach } from '../data/squads'
 import type { Match, Team } from '../types'
 
 interface Props {
@@ -58,9 +59,11 @@ function useShowcaseStorage(storageKey: string, initialImgs: Record<string, stri
       const saved = localStorage.getItem(`${storageKey}_imgs`)
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, string>
-        // Keep user-uploaded data URLs, otherwise use latest team logos
+        // Keep user-uploaded data URLs, otherwise use latest team logos & coaches
         if (parsed.logoHome && !parsed.logoHome.startsWith('data:')) delete parsed.logoHome
         if (parsed.logoAway && !parsed.logoAway.startsWith('data:')) delete parsed.logoAway
+        if (parsed.coachHome && !parsed.coachHome.startsWith('data:')) delete parsed.coachHome
+        if (parsed.coachAway && !parsed.coachAway.startsWith('data:')) delete parsed.coachAway
         return { ...initialImgs, ...parsed }
       }
     } catch {
@@ -197,15 +200,21 @@ function Editable({
 
 export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, awayTeam }: Props) {
   const storageKey = `fieldside_lineup_${match?.id ?? 'default'}`
+  const homeCoach = getCoach(homeTeam?.name ?? homeTitle ?? '')
+  const awayCoach = getCoach(awayTeam?.name ?? awayTitle ?? '')
 
   const initialImgs: Record<string, string> = {
     ...(homeTeam?.logo ? { logoHome: homeTeam.logo } : {}),
     ...(awayTeam?.logo ? { logoAway: awayTeam.logo } : {}),
+    ...(homeCoach?.photo ? { coachHome: homeCoach.photo } : {}),
+    ...(awayCoach?.photo ? { coachAway: awayCoach.photo } : {}),
   }
 
   const initialTexts: Record<string, string> = {
     ...(homeTitle ? { teamHome: homeTitle } : {}),
     ...(awayTitle ? { teamAway: awayTitle } : {}),
+    ...(homeCoach?.name ? { coachHome: homeCoach.name } : {}),
+    ...(awayCoach?.name ? { coachAway: awayCoach.name } : {}),
   }
 
   const { imgs, onPick, texts, onTextChange } = useShowcaseStorage(storageKey, initialImgs, initialTexts)
