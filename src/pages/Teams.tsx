@@ -217,7 +217,7 @@ function SquadModal({
                     <img
                       src={pPhoto.trim()}
                       alt=""
-                      className="h-9 w-9 rounded-full border-2 border-cyan object-cover bg-white hover:opacity-80 transition-opacity cursor-pointer"
+                      className="h-9 w-9 rounded-full border-2 border-cyan object-cover object-top bg-white hover:opacity-80 transition-opacity cursor-pointer"
                       onError={(e) => { (e.target as HTMLImageElement).style.opacity = '0.2' }}
                     />
                   </button>
@@ -295,7 +295,7 @@ function SquadModal({
                               <img
                                 src={p.photo}
                                 alt={p.name}
-                                className="h-8 w-8 rounded-full border-2 border-cyan object-cover bg-slate-100 hover:opacity-80 transition-opacity cursor-pointer"
+                                className="h-8 w-8 rounded-full border-2 border-cyan object-cover object-top bg-slate-100 hover:opacity-80 transition-opacity cursor-pointer"
                                 onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
                               />
                             </button>
