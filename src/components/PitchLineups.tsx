@@ -170,6 +170,8 @@ function Slot({
   uploadedName,
   contain = false,
   editMode = false,
+  isDragTarget = false,
+  isDragging = false,
   onClick,
 }: {
   img: string | undefined
@@ -178,6 +180,8 @@ function Slot({
   uploadedName?: string
   contain?: boolean
   editMode?: boolean
+  isDragTarget?: boolean
+  isDragging?: boolean
   onClick?: () => void
 }) {
   return (
@@ -196,7 +200,15 @@ function Slot({
           : undefined
       }
       className={`group relative block overflow-hidden select-none ${
-        editMode ? 'cursor-pointer rounded-lg ring-1 ring-white/30 transition hover:ring-2 hover:ring-cyan' : ''
+        editMode
+          ? `cursor-grab active:cursor-grabbing rounded-lg transition ${
+              isDragTarget
+                ? 'scale-110 ring-2 ring-cyan bg-cyan/20'
+                : isDragging
+                  ? 'opacity-40 ring-1 ring-white/40'
+                  : 'ring-1 ring-white/30 hover:ring-2 hover:ring-cyan'
+            }`
+          : ''
       } ${className}`}
       title={uploadedName || undefined}
     >
@@ -204,6 +216,7 @@ function Slot({
         <img
           src={img}
           alt={uploadedName || label}
+          draggable={false}
           className={`pointer-events-none h-full w-full ${contain ? 'object-contain' : 'object-cover object-top'}`}
         />
       ) : (
@@ -254,6 +267,42 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
   const [editMode, setEditMode] = useState(false)
   const [downloading, setDownloading] = useState(false)
   const [activeSlot, setActiveSlot] = useState<{ id: string; side: 'home' | 'away'; posLabel: string } | null>(null)
+  const [dragSource, setDragSource] = useState<{ id: string; side: 'home' | 'away' } | null>(null)
+  const [dragTargetId, setDragTargetId] = useState<string | null>(null)
+
+  const dragProps = (id: string, side: 'home' | 'away') =>
+    editMode
+      ? {
+          draggable: true,
+          onDragStart: (e: React.DragEvent) => {
+            setDragSource({ id, side })
+            e.dataTransfer.effectAllowed = 'move'
+            e.dataTransfer.setData('text/plain', id)
+          },
+          onDragOver: (e: React.DragEvent) => {
+            if (dragSource && dragSource.side === side && dragSource.id !== id) {
+              e.preventDefault()
+              e.dataTransfer.dropEffect = 'move'
+              if (dragTargetId !== id) setDragTargetId(id)
+            }
+          },
+          onDragLeave: () => {
+            if (dragTargetId === id) setDragTargetId(null)
+          },
+          onDrop: (e: React.DragEvent) => {
+            e.preventDefault()
+            if (dragSource && dragSource.side === side && dragSource.id !== id) {
+              swapSlots(dragSource.id, id)
+            }
+            setDragSource(null)
+            setDragTargetId(null)
+          },
+          onDragEnd: () => {
+            setDragSource(null)
+            setDragTargetId(null)
+          },
+        }
+      : {}
 
   const initialImgs: Record<string, string> = {
     ...(homeTeam?.logo ? { logoHome: homeTeam.logo } : {}),
@@ -433,7 +482,7 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
 
       {editMode && (
         <p className="text-center text-xs text-slate-500">
-          Düzenleme modu açık: Oyuncu değiştirmek veya fotoğraf yüklemek için sahadaki ya da yedeklerdeki herhangi bir oyuncuya tıkla.
+          Düzenleme modu açık: Oyuncuları tutup sürükleyerek yer değiştirebilir veya üzerine tıklayıp kadrodan seçebilirsin.
         </p>
       )}
 
@@ -517,6 +566,7 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
           {homeNodes.map((node) => (
             <div
               key={node.id}
+              {...dragProps(node.id, 'home')}
               className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center transition-all duration-300"
               style={{ left: `${node.x}%`, top: `${node.y}%` }}
             >
@@ -525,6 +575,8 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
                 label={posShort(node.pos)}
                 uploadedName={texts[node.id]}
                 editMode={editMode}
+                isDragTarget={dragTargetId === node.id}
+                isDragging={dragSource?.id === node.id}
                 onClick={() => setActiveSlot({ id: node.id, side: 'home', posLabel: posShort(node.pos) })}
                 className="h-[5.5cqw] w-[5.5cqw] bg-transparent"
               />
@@ -538,6 +590,7 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
           {awayNodes.map((node) => (
             <div
               key={node.id}
+              {...dragProps(node.id, 'away')}
               className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center transition-all duration-300"
               style={{ left: `${node.x}%`, top: `${node.y}%` }}
             >
@@ -546,6 +599,8 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
                 label={posShort(node.pos)}
                 uploadedName={texts[node.id]}
                 editMode={editMode}
+                isDragTarget={dragTargetId === node.id}
+                isDragging={dragSource?.id === node.id}
                 onClick={() => setActiveSlot({ id: node.id, side: 'away', posLabel: posShort(node.pos) })}
                 className="h-[5.5cqw] w-[5.5cqw] bg-transparent"
               />
@@ -572,13 +627,15 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
             ].map((group) => (
               <div key={group.side} className="flex flex-1 gap-[0.3cqw]">
                 {group.ids.map((id, i) => (
-                  <div key={id} className="flex flex-1 flex-col">
+                  <div key={id} {...dragProps(id, group.side)} className="flex flex-1 flex-col">
                     <div className="relative flex-1 bg-pitch">
                       <Slot
                         img={imgs[id]}
                         label={`Yedek ${i + 1}`}
                         uploadedName={texts[id]}
                         editMode={editMode}
+                        isDragTarget={dragTargetId === id}
+                        isDragging={dragSource?.id === id}
                         onClick={() => setActiveSlot({ id, side: group.side, posLabel: `Yedek ${i + 1}` })}
                         className="absolute inset-0"
                       />
