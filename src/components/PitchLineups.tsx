@@ -625,10 +625,10 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
               { side: 'home' as const, ids: HOME_SUB_IDS },
               { side: 'away' as const, ids: AWAY_SUB_IDS },
             ].map((group) => (
-              <div key={group.side} className="flex flex-1 gap-[0.3cqw]">
+              <div key={group.side} className="grid flex-1 grid-cols-9 gap-[0.3cqw]">
                 {group.ids.map((id, i) => (
-                  <div key={id} {...dragProps(id, group.side)} className="flex flex-1 flex-col">
-                    <div className="relative flex-1 bg-pitch">
+                  <div key={id} {...dragProps(id, group.side)} className="flex h-full min-w-0 flex-col overflow-hidden">
+                    <div className="relative min-h-0 flex-1 bg-pitch">
                       <Slot
                         img={imgs[id]}
                         label={`Yedek ${i + 1}`}
@@ -640,7 +640,7 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
                         className="absolute inset-0"
                       />
                     </div>
-                    <span className="block min-h-[1.5cqw] select-none rounded-br-xl bg-card px-[0.2cqw] text-center font-lineup text-[0.8cqw] font-bold whitespace-nowrap text-header">
+                    <span className="block h-[1.4cqw] shrink-0 truncate select-none rounded-br-xl bg-card px-[0.2cqw] text-center font-lineup text-[0.68cqw] leading-[1.4cqw] font-bold text-header">
                       {texts[id] ?? ''}
                     </span>
                   </div>
