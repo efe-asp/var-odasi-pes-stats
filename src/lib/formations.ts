@@ -27,80 +27,80 @@ export interface FormationSlot {
 export const FORMATIONS: Record<FormationKey, FormationSlot[]> = {
   '4-3-3': [
     { pos: 'LB',  x: 352, y: 195 }, // s0
-    { pos: 'CM',  x: 500, y: 220 }, // s1
+    { pos: 'CM',  x: 460, y: 220 }, // s1
     { pos: 'LW',  x: 628, y: 220 }, // s2
     { pos: 'CB',  x: 338, y: 305 }, // s3
     { pos: 'GK',  x: 218, y: 360 }, // s4
-    { pos: 'CDM', x: 488, y: 365 }, // s5
+    { pos: 'CDM', x: 448, y: 365 }, // s5
     { pos: 'ST',  x: 622, y: 365 }, // s6
     { pos: 'CB',  x: 317, y: 425 }, // s7
-    { pos: 'CM',  x: 475, y: 510 }, // s8
+    { pos: 'CM',  x: 438, y: 510 }, // s8
     { pos: 'RW',  x: 616, y: 510 }, // s9
     { pos: 'RB',  x: 302, y: 560 }, // s10
   ],
   '4-2-3-1': [
     { pos: 'LB',  x: 352, y: 195 },
-    { pos: 'CDM', x: 468, y: 280 },
-    { pos: 'LW',  x: 568, y: 210 },
+    { pos: 'CDM', x: 425, y: 280 },
+    { pos: 'LW',  x: 530, y: 210 },
     { pos: 'CB',  x: 338, y: 305 },
     { pos: 'GK',  x: 218, y: 360 },
-    { pos: 'CAM', x: 562, y: 365 },
+    { pos: 'CAM', x: 522, y: 365 },
     { pos: 'ST',  x: 642, y: 365 },
     { pos: 'CB',  x: 317, y: 425 },
-    { pos: 'CDM', x: 454, y: 450 },
-    { pos: 'RW',  x: 556, y: 520 },
+    { pos: 'CDM', x: 412, y: 450 },
+    { pos: 'RW',  x: 515, y: 520 },
     { pos: 'RB',  x: 302, y: 560 },
   ],
   '4-4-2': [
     { pos: 'LB',  x: 352, y: 195 },
-    { pos: 'LM',  x: 504, y: 195 },
+    { pos: 'LM',  x: 465, y: 195 },
     { pos: 'ST',  x: 622, y: 285 },
     { pos: 'CB',  x: 338, y: 305 },
     { pos: 'GK',  x: 218, y: 360 },
-    { pos: 'CM',  x: 488, y: 310 },
+    { pos: 'CM',  x: 452, y: 310 },
     { pos: 'ST',  x: 616, y: 445 },
     { pos: 'CB',  x: 317, y: 425 },
-    { pos: 'CM',  x: 478, y: 425 },
-    { pos: 'RM',  x: 462, y: 550 },
+    { pos: 'CM',  x: 442, y: 425 },
+    { pos: 'RM',  x: 428, y: 550 },
     { pos: 'RB',  x: 302, y: 560 },
   ],
   '3-5-2': [
     { pos: 'CB',  x: 344, y: 245 },
-    { pos: 'LM',  x: 500, y: 190 },
+    { pos: 'LM',  x: 465, y: 190 },
     { pos: 'ST',  x: 622, y: 285 },
     { pos: 'CB',  x: 326, y: 365 },
     { pos: 'GK',  x: 218, y: 360 },
-    { pos: 'CDM', x: 476, y: 365 },
+    { pos: 'CDM', x: 438, y: 365 },
     { pos: 'ST',  x: 616, y: 445 },
     { pos: 'CB',  x: 308, y: 495 },
-    { pos: 'CM',  x: 530, y: 285 },
-    { pos: 'CM',  x: 520, y: 450 },
-    { pos: 'RM',  x: 460, y: 550 },
+    { pos: 'CM',  x: 490, y: 285 },
+    { pos: 'CM',  x: 480, y: 450 },
+    { pos: 'RM',  x: 428, y: 550 },
   ],
   '5-4-1': [
     { pos: 'LB',  x: 356, y: 185 },
-    { pos: 'LM',  x: 504, y: 205 },
-    { pos: 'CM',  x: 488, y: 315 },
+    { pos: 'LM',  x: 468, y: 205 },
+    { pos: 'CM',  x: 452, y: 315 },
     { pos: 'CB',  x: 338, y: 285 },
     { pos: 'GK',  x: 218, y: 360 },
     { pos: 'CB',  x: 324, y: 375 },
     { pos: 'ST',  x: 626, y: 365 },
     { pos: 'CB',  x: 312, y: 470 },
-    { pos: 'CM',  x: 478, y: 430 },
-    { pos: 'RM',  x: 462, y: 545 },
+    { pos: 'CM',  x: 442, y: 430 },
+    { pos: 'RM',  x: 428, y: 545 },
     { pos: 'RB',  x: 298, y: 565 },
   ],
   '4-1-4-1': [
     { pos: 'LB',  x: 352, y: 195 },
-    { pos: 'LM',  x: 538, y: 195 },
-    { pos: 'CM',  x: 526, y: 305 },
+    { pos: 'LM',  x: 512, y: 195 },
+    { pos: 'CM',  x: 502, y: 305 },
     { pos: 'CB',  x: 338, y: 305 },
     { pos: 'GK',  x: 218, y: 360 },
-    { pos: 'CDM', x: 438, y: 365 },
+    { pos: 'CDM', x: 415, y: 365 },
     { pos: 'ST',  x: 632, y: 365 },
     { pos: 'CB',  x: 317, y: 425 },
-    { pos: 'CM',  x: 516, y: 430 },
-    { pos: 'RM',  x: 500, y: 545 },
+    { pos: 'CM',  x: 492, y: 430 },
+    { pos: 'RM',  x: 478, y: 545 },
     { pos: 'RB',  x: 302, y: 560 },
   ],
 }
