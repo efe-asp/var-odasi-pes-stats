@@ -526,9 +526,9 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
                 uploadedName={texts[node.id]}
                 editMode={editMode}
                 onClick={() => setActiveSlot({ id: node.id, side: 'home', posLabel: posShort(node.pos) })}
-                className="h-[6.3cqw] w-[6.3cqw] bg-transparent"
+                className="h-[5.5cqw] w-[5.5cqw] bg-transparent"
               />
-              <span className="inline-block min-h-[2cqw] min-w-[4.5cqw] select-none rounded-br-xl bg-card px-[0.7cqw] py-[0.2cqw] text-center font-lineup text-[1.1cqw] font-bold whitespace-nowrap text-header shadow-xs">
+              <span className="inline-block min-h-[1.7cqw] min-w-[3.8cqw] select-none rounded-br-xl bg-card px-[0.55cqw] py-[0.15cqw] text-center font-lineup text-[0.95cqw] font-bold whitespace-nowrap text-header shadow-xs">
                 {texts[node.id] ?? ''}
               </span>
             </div>
@@ -547,9 +547,9 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
                 uploadedName={texts[node.id]}
                 editMode={editMode}
                 onClick={() => setActiveSlot({ id: node.id, side: 'away', posLabel: posShort(node.pos) })}
-                className="h-[6.3cqw] w-[6.3cqw] bg-transparent"
+                className="h-[5.5cqw] w-[5.5cqw] bg-transparent"
               />
-              <span className="inline-block min-h-[2cqw] min-w-[4.5cqw] select-none rounded-br-xl bg-card px-[0.7cqw] py-[0.2cqw] text-center font-lineup text-[1.1cqw] font-bold whitespace-nowrap text-header shadow-xs">
+              <span className="inline-block min-h-[1.7cqw] min-w-[3.8cqw] select-none rounded-br-xl bg-card px-[0.55cqw] py-[0.15cqw] text-center font-lineup text-[0.95cqw] font-bold whitespace-nowrap text-header shadow-xs">
                 {texts[node.id] ?? ''}
               </span>
             </div>
