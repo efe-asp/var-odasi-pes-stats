@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
 import {
@@ -39,13 +41,71 @@ function sendJson(res: ServerResponse, status: number, data: unknown) {
   res.end(JSON.stringify(data))
 }
 
+function normalizeFolderKey(name: string): string {
+  return name
+    .replace(/İ/g, 'i')
+    .replace(/I/g, 'i')
+    .toLowerCase()
+    .replace(/ş/g, 's')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .replace(/ı/g, 'i')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function readTeamFolderPlayers(teamName: string): { found: boolean; players: { name: string; photo: string }[] } {
+  const rootDir = path.resolve(process.cwd(), 'takımlar')
+  if (!fs.existsSync(rootDir)) return { found: false, players: [] }
+
+  const targetKey = normalizeFolderKey(teamName)
+  if (!targetKey) return { found: false, players: [] }
+
+  const entries = fs.readdirSync(rootDir, { withFileTypes: true })
+  const matchDir = entries.find((e) => e.isDirectory() && normalizeFolderKey(e.name) === targetKey)
+  if (!matchDir) return { found: false, players: [] }
+
+  const folderPath = path.join(rootDir, matchDir.name)
+  const slug = targetKey.replace(/\s+/g, '_')
+  const publicDir = path.resolve(process.cwd(), 'public', 'players', slug)
+  fs.mkdirSync(publicDir, { recursive: true })
+
+  const files = fs
+    .readdirSync(folderPath, { withFileTypes: true })
+    .filter((f) => f.isFile() && /\.(png|jpe?g|webp)$/i.test(f.name))
+    .sort((a, b) => a.name.localeCompare(b.name, 'tr'))
+
+  const players = files.map((f) => {
+    const src = path.join(folderPath, f.name)
+    const dest = path.join(publicDir, f.name)
+    fs.copyFileSync(src, dest)
+    const name = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim()
+    return {
+      name,
+      photo: `/players/${slug}/${encodeURIComponent(f.name)}`,
+    }
+  })
+
+  return { found: players.length > 0, players }
+}
+
 async function handleApi(req: IncomingMessage, res: ServerResponse, next: () => void) {
-  const url = (req.url || '').split('?')[0]
+  const rawUrl = req.url || ''
+  const url = rawUrl.split('?')[0]
   if (!url.startsWith('/api/')) return next()
 
   const method = (req.method || 'GET').toUpperCase()
 
   try {
+    if (method === 'GET' && url === '/api/team-folder-squad') {
+      const query = new URL(rawUrl, 'http://localhost').searchParams
+      const teamName = query.get('name') ?? ''
+      return sendJson(res, 200, readTeamFolderPlayers(teamName))
+    }
+
     if (method === 'GET' && url === '/api/data') {
       return sendJson(res, 200, getFullData())
     }

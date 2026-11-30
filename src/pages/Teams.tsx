@@ -31,6 +31,7 @@ function SquadModal({
   const [cropSrc, setCropSrc] = useState<string | null>(null)
   const [cropTarget, setCropTarget] = useState<'form' | string>('form') // 'form' or player id
 
+  const [loadingPreset, setLoadingPreset] = useState(false)
   const hasPreset = getSquad(team.name).length > 0
   const startersCount = squad.filter((p) => p.starter ?? false).length
 
@@ -99,9 +100,46 @@ function SquadModal({
     setSquad((s) => s.filter((p) => p.id !== id))
   }
 
-  function loadPreset() {
-    if (squad.length > 0 && !window.confirm('Mevcut kadronun üzerine varsayılan kadro yüklensin mi?')) return
-    setSquad(buildDefaultSquadForTeam(team.name, uid))
+  async function loadPreset() {
+    if (squad.length > 0 && !window.confirm('Mevcut kadronun üzerine klasördeki / hazır kadro yüklensin mi?')) return
+    setLoadingPreset(true)
+    setMsg('')
+    try {
+      const res = await fetch(`/api/team-folder-squad?name=${encodeURIComponent(team.name)}`)
+      if (res.ok) {
+        const data = (await res.json()) as { found: boolean; players: { name: string; photo: string }[] }
+        if (data.found && data.players.length > 0) {
+          const existingByName = new Map(squad.map((p) => [p.name.toLowerCase(), p]))
+          const nextSquad: SquadPlayer[] = data.players.map((fp, idx) => {
+            const prev = existingByName.get(fp.name.toLowerCase())
+            if (prev) {
+              return { ...prev, photo: fp.photo }
+            }
+            return {
+              id: uid(),
+              name: fp.name,
+              number: idx + 1,
+              position: idx === 0 ? 'GK' : 'CM',
+              photo: fp.photo,
+              starter: idx < 11,
+            }
+          })
+          setSquad(nextSquad)
+          return
+        }
+      }
+    } catch {
+      // fallback below
+    } finally {
+      setLoadingPreset(false)
+    }
+
+    const fallback = buildDefaultSquadForTeam(team.name, uid)
+    if (fallback.length > 0) {
+      setSquad(fallback)
+    } else {
+      setMsg(`takımlar/${team.name} klasöründe veya hazır listede oyuncu bulunamadı.`)
+    }
   }
 
   function save() {
@@ -149,11 +187,10 @@ function SquadModal({
               İlk 11: <strong className={startersCount === 11 ? 'text-emerald' : 'text-amber-600'}>{startersCount}</strong> • Toplam: {squad.length} oyuncu
             </p>
           </div>
-          {hasPreset && (
-            <button type="button" onClick={loadPreset} className="btn btn-ghost text-xs">
-              <Download size={14} /> Hazır Kadroyu Yükle
-            </button>
-          )}
+          <button type="button" onClick={loadPreset} disabled={loadingPreset} className="btn btn-ghost text-xs">
+            {loadingPreset ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
+            Hazır Kadroyu Yükle
+          </button>
           <button onClick={onClose} className="rounded-full p-1.5 hover:bg-slate-100"><X size={18} /></button>
         </div>
 
