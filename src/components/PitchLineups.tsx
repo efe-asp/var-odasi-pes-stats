@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
-import { getCoach } from '../data/squads'
 import { loadLineupImages, saveLineupImages } from '../lib/imageStore'
 import type { Match, Team } from '../types'
 
@@ -60,11 +59,9 @@ function useShowcaseStorage(storageKey: string, initialImgs: Record<string, stri
       const saved = localStorage.getItem(`${storageKey}_imgs`)
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, string>
-        // Keep user-uploaded data URLs, otherwise use latest team logos & coaches
+        // Keep user-uploaded data URLs, otherwise use latest team logos
         if (parsed.logoHome && !parsed.logoHome.startsWith('data:')) delete parsed.logoHome
         if (parsed.logoAway && !parsed.logoAway.startsWith('data:')) delete parsed.logoAway
-        if (parsed.coachHome && !parsed.coachHome.startsWith('data:')) delete parsed.coachHome
-        if (parsed.coachAway && !parsed.coachAway.startsWith('data:')) delete parsed.coachAway
         return { ...initialImgs, ...parsed }
       }
     } catch {
@@ -103,8 +100,6 @@ function useShowcaseStorage(storageKey: string, initialImgs: Record<string, stri
         const cleaned = { ...data }
         if (cleaned.logoHome && !cleaned.logoHome.startsWith('data:')) delete cleaned.logoHome
         if (cleaned.logoAway && !cleaned.logoAway.startsWith('data:')) delete cleaned.logoAway
-        if (cleaned.coachHome && !cleaned.coachHome.startsWith('data:')) delete cleaned.coachHome
-        if (cleaned.coachAway && !cleaned.coachAway.startsWith('data:')) delete cleaned.coachAway
         setImgs((prev) => ({ ...prev, ...cleaned }))
       }
     })
@@ -228,21 +223,15 @@ function Editable({
 
 export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, awayTeam }: Props) {
   const storageKey = `fieldside_lineup_${match?.id ?? 'default'}`
-  const homeCoach = getCoach(homeTeam?.name ?? homeTitle ?? '')
-  const awayCoach = getCoach(awayTeam?.name ?? awayTitle ?? '')
 
   const initialImgs: Record<string, string> = {
     ...(homeTeam?.logo ? { logoHome: homeTeam.logo } : {}),
     ...(awayTeam?.logo ? { logoAway: awayTeam.logo } : {}),
-    ...(homeCoach?.photo ? { coachHome: homeCoach.photo } : {}),
-    ...(awayCoach?.photo ? { coachAway: awayCoach.photo } : {}),
   }
 
   const initialTexts: Record<string, string> = {
     ...(homeTitle ? { teamHome: homeTitle } : {}),
     ...(awayTitle ? { teamAway: awayTitle } : {}),
-    ...(homeCoach?.name ? { coachHome: homeCoach.name } : {}),
-    ...(awayCoach?.name ? { coachAway: awayCoach.name } : {}),
   }
 
   const { imgs, onPick, texts, onTextChange } = useShowcaseStorage(storageKey, initialImgs, initialTexts)
@@ -250,13 +239,9 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
   return (
     <section className="w-full overflow-hidden rounded-3xl border border-white/10 bg-stage shadow-2xl">
       <div
-        className="@container mx-auto w-full max-w-[1406px] bg-stage font-sans"
-        style={{ containerType: 'inline-size' }}
+        className="@container relative mx-auto w-full max-w-[1406px] overflow-hidden bg-stage font-sans"
+        style={{ aspectRatio: `${W}/${H}`, containerType: 'inline-size' }}
       >
-        <div
-          className="relative w-full overflow-hidden"
-          style={{ aspectRatio: `${W}/${H}` }}
-        >
         {/* Pitch */}
         <div
           className="absolute bg-pitch"
@@ -324,11 +309,6 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
                 uploadedName={texts[p.id]}
                 className="h-[6.3cqw] w-[6.3cqw] bg-transparent"
               />
-              {p.c && (
-                <span className="absolute -right-[1.8cqw] top-[2.3cqw] flex h-[1.3cqw] w-[1.3cqw] items-center justify-center rounded-full bg-muted-foreground text-[0.85cqw] font-bold text-pitch">
-                  C
-                </span>
-              )}
             </div>
             <span className="inline-block min-h-[2cqw] min-w-[4.5cqw] select-none rounded-br-xl bg-card px-[0.7cqw] py-[0.2cqw] text-center font-lineup text-[1.1cqw] font-bold whitespace-nowrap text-header shadow-xs">
               {texts[p.id] ?? ''}
@@ -367,40 +347,6 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
               })}
             </div>
           ))}
-        </div>
-        </div>
-
-        {/* Teknik Direktör */}
-        <div className="px-[4.6%] pb-[2.2cqw] -mt-[1.4cqw]">
-          <div className="mx-auto flex w-fit items-center justify-center bg-header px-[1.4cqw] py-[0.35cqw] font-lineup text-[1.35cqw] font-bold tracking-wide text-header-foreground">
-            TEKNİK DİREKTÖR
-          </div>
-          <div className="flex items-center justify-between gap-[1.4cqw] bg-header px-[0.5cqw] py-[0.45cqw]">
-            <div className="flex flex-1 items-center gap-[1cqw]">
-              <Slot
-                img={imgs['coachHome']}
-                onPick={onPick('coachHome')}
-                label="Ev sahibi teknik direktör"
-                uploadedName={texts['coachHome']}
-                className="h-[5.4cqw] w-[5.4cqw] shrink-0 bg-pitch"
-              />
-              <span className="inline-block min-h-[2.2cqw] min-w-[10cqw] select-none rounded-br-xl bg-card px-[0.8cqw] py-[0.3cqw] font-lineup text-[1.2cqw] font-bold whitespace-nowrap text-header shadow-xs">
-                {texts['coachHome'] ?? ''}
-              </span>
-            </div>
-            <div className="flex flex-1 items-center justify-end gap-[1cqw]">
-              <span className="inline-block min-h-[2.2cqw] min-w-[10cqw] select-none rounded-br-xl bg-card px-[0.8cqw] py-[0.3cqw] text-right font-lineup text-[1.2cqw] font-bold whitespace-nowrap text-header shadow-xs">
-                {texts['coachAway'] ?? ''}
-              </span>
-              <Slot
-                img={imgs['coachAway']}
-                onPick={onPick('coachAway')}
-                label="Deplasman teknik direktör"
-                uploadedName={texts['coachAway']}
-                className="h-[5.4cqw] w-[5.4cqw] shrink-0 bg-pitch"
-              />
-            </div>
-          </div>
         </div>
       </div>
     </section>

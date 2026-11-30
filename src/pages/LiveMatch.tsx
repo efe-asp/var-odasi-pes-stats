@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CheckCircle, ChevronLeft, ChevronRight, Radio, RotateCcw, Trash2, X } from 'lucide-react'
 import { useStore, uid } from '../store'
-import { getCoach, getSquad } from '../data/squads'
+import { getSquad } from '../data/squads'
 import { TeamLogo } from '../components/ui'
 import type { Mode } from '../types'
 
@@ -120,8 +120,6 @@ export default function LiveMatch({ onDone }: { onDone: () => void }) {
   const awaySquad = awayTeam?.squad && awayTeam.squad.length > 0 ? awayTeam.squad.map((p) => p.name) : getSquad(awayTeam?.name ?? '')
   const homeSquadFinal = homeSquad.length > 0 ? homeSquad : ['Oyuncu 1', 'Oyuncu 2', 'Oyuncu 3']
   const awaySquadFinal = awaySquad.length > 0 ? awaySquad : ['Oyuncu 1', 'Oyuncu 2', 'Oyuncu 3']
-  const homeCoach = getCoach(homeTeam?.name ?? homeTitle)
-  const awayCoach = getCoach(awayTeam?.name ?? awayTitle)
 
   const homeScore = events.filter((e) => e.type === 'goal' && e.side === 'home').length
   const awayScore = events.filter((e) => e.type === 'goal' && e.side === 'away').length
@@ -426,7 +424,6 @@ export default function LiveMatch({ onDone }: { onDone: () => void }) {
         {/* Home Squad */}
         <SquadPanel
           title={homeTitle}
-          coach={homeCoach}
           squad={homeSquadFinal}
           side="home"
           actionMenu={actionMenu}
@@ -439,7 +436,6 @@ export default function LiveMatch({ onDone }: { onDone: () => void }) {
         {/* Away Squad */}
         <SquadPanel
           title={awayTitle}
-          coach={awayCoach}
           squad={awaySquadFinal}
           side="away"
           actionMenu={actionMenu}
@@ -553,11 +549,10 @@ export default function LiveMatch({ onDone }: { onDone: () => void }) {
 
 // â”€â”€ Squad Panel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function SquadPanel({
-  title, coach, squad, side, actionMenu,
+  title, squad, side, actionMenu,
   onOpenMenu, onGoal, onYellow, onRed, getCards,
 }: {
   title: string
-  coach?: { name: string; photo?: string }
   squad: string[]
   side: 'home' | 'away'
   actionMenu: { player: string; side: 'home' | 'away' } | null
@@ -567,40 +562,9 @@ function SquadPanel({
   onRed: (player: string) => void
   getCards: (side: 'home' | 'away', player: string) => { yellows: number; reds: number }
 }) {
-  const coachCards = coach ? getCards(side, coach.name) : { yellows: 0, reds: 0 }
-  const isCoachOpen = Boolean(coach && actionMenu?.player === coach.name && actionMenu?.side === side)
-
   return (
     <div className="rounded-3xl border border-white/10 theme-card-solid p-3 shadow-xl sm:p-4" style={{ background: 'var(--card-solid)' }}>
       <h3 className="mb-2 truncate text-center text-xs font-bold uppercase tracking-wider text-white/60">{title}</h3>
-      {coach && (
-        <div className="mb-1.5 border-b border-white/10 pb-1.5">
-          <button
-            onClick={() => onOpenMenu(coach.name)}
-            className={`flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-sm transition-colors ${
-              isCoachOpen ? 'bg-white/15' : 'hover:bg-white/10'
-            }`}
-          >
-            {coach.photo && (
-              <img
-                src={coach.photo}
-                alt={coach.name}
-                className="h-6 w-6 shrink-0 rounded-full border border-cyan/60 object-cover object-top bg-white/10"
-              />
-            )}
-            <span className="rounded bg-cyan/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan">TD</span>
-            <span className="flex-1 truncate font-semibold text-white leading-tight">{coach.name}</span>
-            {coachCards.yellows > 0 && <span className="text-[10px]">🟨{coachCards.yellows > 1 ? coachCards.yellows : ''}</span>}
-            {coachCards.reds > 0 && <span className="text-[10px]">🟥</span>}
-          </button>
-          {isCoachOpen && (
-            <div className="mx-1 mt-1 flex gap-1 rounded-xl bg-white/5 p-1.5">
-              <button onClick={() => onYellow(coach.name)} className="flex-1 rounded-lg bg-white/10 py-1.5 text-center text-sm hover:bg-yellow-500/20" title="Sarı Kart">🟨</button>
-              <button onClick={() => onRed(coach.name)} className="flex-1 rounded-lg bg-white/10 py-1.5 text-center text-sm hover:bg-red-500/20" title="Kırmızı Kart">🟥</button>
-            </div>
-          )}
-        </div>
-      )}
       <ul className="space-y-0.5">
         {squad.map((player) => {
           const { yellows, reds } = getCards(side, player)

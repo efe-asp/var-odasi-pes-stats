@@ -156,21 +156,6 @@ export function normalizeTeamName(name: string): string {
     .trim()
 }
 
-export const COACHES: Record<string, { name: string; photo?: string }> = {
-  trabzonspor: { name: 'Thomas Reis', photo: '/players/trabzonspor/Thomas Reis.png' },
-  galatasaray: { name: 'Okan Buruk', photo: '/players/galatasaray/Okan Buruk.png' },
-}
-
-export function getCoach(teamName: string): { name: string; photo?: string } | undefined {
-  if (!teamName) return undefined
-  const key = normalizeTeamName(teamName)
-  if (COACHES[key]) return COACHES[key]
-  for (const [k, v] of Object.entries(COACHES)) {
-    if (key.includes(k) || k.includes(key)) return v
-  }
-  return undefined
-}
-
 export function getSquad(teamName: string): string[] {
   if (!teamName) return []
   const key = normalizeTeamName(teamName)
