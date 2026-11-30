@@ -89,6 +89,12 @@ function SquadModal({
     setSquad((s) => s.map((p) => (p.id === id ? { ...p, position: pos } : p)))
   }
 
+  function changeNumber(id: string, raw: string) {
+    const num = parseInt(raw, 10)
+    if (isNaN(num) || num < 1 || num > 99) return
+    setSquad((s) => s.map((p) => (p.id === id ? { ...p, number: num } : p)))
+  }
+
   function removePlayer(id: string) {
     setSquad((s) => s.filter((p) => p.id !== id))
   }
@@ -282,7 +288,17 @@ function SquadModal({
                           <Star size={13} fill={isStarter ? 'currentColor' : 'none'} />
                         </button>
                       </td>
-                      <td className="px-3 py-2 text-center font-display text-lg font-bold text-slate-500">{p.number}</td>
+                      <td className="px-2 py-2 text-center">
+                        <input
+                          type="number"
+                          min={1}
+                          max={99}
+                          aria-label={`${p.name} forma numarası`}
+                          value={p.number}
+                          onChange={(e) => changeNumber(p.id, e.target.value)}
+                          className="w-12 rounded-lg border border-slate-200 bg-white py-1 text-center font-display text-base font-bold text-slate-700 focus:border-emerald focus:outline-none"
+                        />
+                      </td>
                       <td className="px-3 py-2 font-semibold">
                         <div className="flex items-center gap-2">
                           {p.photo ? (
