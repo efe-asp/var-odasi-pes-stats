@@ -640,7 +640,7 @@ export default function PitchLineups({ match, homeTitle, awayTitle, homeTeam, aw
                         className="absolute inset-0"
                       />
                     </div>
-                    <span className="block h-[1.4cqw] shrink-0 truncate select-none rounded-br-xl bg-card px-[0.2cqw] text-center font-lineup text-[0.68cqw] leading-[1.4cqw] font-bold text-header">
+                    <span className="flex h-[1.45cqw] shrink-0 items-center justify-center select-none rounded-br-xl bg-card px-[0.1cqw] text-center font-lineup text-[0.58cqw] font-bold tracking-tight whitespace-nowrap text-header">
                       {texts[id] ?? ''}
                     </span>
                   </div>
